@@ -34,4 +34,6 @@ docker build -t sabhya.vip .
 docker run --rm -p 8080:8080 sabhya.vip
 ```
 
-Not deployed yet.
+## Deployment
+
+Runs on Orchard (project sabhya.me, deployment `sabhya.vip`), auto-deploying `main`. Until the domain is connected it's served at https://sabhya.me/sabhya.vip/ ; nginx strips that prefix, and the page uses relative asset paths so it works at both places.
