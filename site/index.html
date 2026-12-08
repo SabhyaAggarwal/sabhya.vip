@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sabhya.vip — you're on the list</title>
+<meta name="description" content="Sabhya Aggarwal's guest list. Get your pass, see tonight's lineup of PCBs, keyboards and software, and mind the house rules.">
+<link rel="canonical" href="https://sabhya.vip/">
+<meta property="og:title" content="sabhya.vip">
+<meta property="og:description" content="You're on the list. Collect your pass at the door.">
+<meta property="og:url" content="https://sabhya.vip/">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Limelight&family=Poiret+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<noscript><style>.door{display:none}</style></noscript>
+</head>
+<body class="locked">
+
+<div class="door" id="door">
+  <div class="leaf left" aria-hidden="true"></div>
+  <div class="leaf right" aria-hidden="true"></div>
+  <div class="door-inner">
+    <p class="eyebrow">Est. 2025 · New Delhi</p>
+    <h1 class="marquee">Sabhya<span>.vip</span></h1>
+    <p class="door-sub">Members, guests, and people who build things.</p>
+    <svg class="rope" viewBox="0 0 600 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1f"/><stop offset=".45" stop-color="#f5e3a1"/><stop offset="1" stop-color="#9c7a26"/></linearGradient>
+        <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0243a"/><stop offset=".5" stop-color="#7a0f22"/><stop offset="1" stop-color="#3d0610"/></linearGradient>
+      </defs>
+      <g class="post"><rect x="52" y="40" width="16" height="130" rx="4" fill="url(#brass)"/><circle cx="60" cy="34" r="14" fill="url(#brass)"/><ellipse cx="60" cy="176" rx="38" ry="9" fill="url(#brass)"/></g>
+      <g class="post"><rect x="532" y="40" width="16" height="130" rx="4" fill="url(#brass)"/><circle cx="540" cy="34" r="14" fill="url(#brass)"/><ellipse cx="540" cy="176" rx="38" ry="9" fill="url(#brass)"/></g>
+      <path class="cord" d="M66 56 Q300 170 534 56" fill="none" stroke="url(#velvet)" stroke-width="15" stroke-linecap="round"/>
+      <circle class="hook" cx="534" cy="56" r="7" fill="url(#brass)"/>
+    </svg>
+    <form class="guest" id="guest-form" autocomplete="off">
+      <label for="guest-name">Name for the list</label>
+      <div class="row">
+        <input id="guest-name" name="guest" maxlength="28" placeholder="Your name" spellcheck="false">
+        <button type="submit">Unhook the rope</button>
+      </div>
+      <p class="fine">Any name works. The bouncer is very relaxed.</p>
+    </form>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Admission confirmed</p>
+      <h2>Welcome in, <em id="hello">guest</em>.</h2>
+      <p class="lede">You're at Sabhya Aggarwal's. Tonight: circuit boards, keyboards, a slicer that prints in curves, and software made mostly for fun. Drinks are water. Keep your pass on you.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#lineup">See the lineup</a>
+        <button class="btn ghost" id="share">Copy my pass link</button>
+      </div>
+    </div>
+
+    <div class="pass-wrap" id="pass-wrap">
+      <article class="pass" id="pass" aria-label="Your guest pass">
+        <div class="sheen" aria-hidden="true"></div>
+        <header>
+          <span>All access</span>
+          <span id="pass-no">No. 0000</span>
+        </header>
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 120 60"><path d="M60 4 L74 30 L60 56 L46 30 Z M60 14 L68 30 L60 46 L52 30 Z" fill="currentColor"/><path d="M2 30 H40 M80 30 H118 M10 22 H38 M82 22 H110 M10 38 H38 M82 38 H110" stroke="currentColor" stroke-width="1.4"/></svg>
+        </div>
+        <p class="admit">Admit one</p>
+        <p class="who" id="pass-name">Guest</p>
+        <dl>
+          <div><dt>Host</dt><dd>Sabhya Aggarwal</dd></div>
+          <div><dt>Venue</dt><dd>sabhya.vip</dd></div>
+          <div><dt>Issued</dt><dd id="pass-date"></dd></div>
+        </dl>
+        <svg class="barcode" id="barcode" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </article>
+      <p class="hint">Move your cursor over the pass. Tilt your phone.</p>
+    </div>
+  </section>
+
+  <section class="lineup" id="lineup">
+    <div class="frame">
+      <p class="eyebrow center">This evening's programme</p>
+      <h3 class="center">The Lineup</h3>
+      <div class="divider" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <ol class="acts" id="acts"></ol>
+      <h4 class="center sub">The late set</h4>
+      <ul class="late" id="late"></ul>
+    </div>
+  </section>
+
+  <section class="host">
+    <div class="portrait" aria-hidden="true">
+      <img src="https://avatars.githubusercontent.com/SabhyaAggarwal?s=320" alt="" width="160" height="160" loading="lazy">
+    </div>
+    <div>
+      <p class="eyebrow">About your host</p>
+      <h3>Sabhya Aggarwal</h3>
+      <div id="about"></div>
+      <p class="stack" id="stack"></p>
+    </div>
+  </section>
+
+  <section class="rules">
+    <p class="eyebrow center">Please observe</p>
+    <h3 class="center">House Rules</h3>
+    <ol>
+      <li><b>Dress code.</b> Closed-toe shoes, open-source code.</li>
+      <li><b>No photography</b> of unrouted PCBs. They're shy.</li>
+      <li><b>Bring your own bugs.</b> We'll file them as issues.</li>
+      <li><b>Arch users</b> must say so on entry. Sabhya already has.</li>
+      <li><b>Last call</b> is whenever the 3D printer finishes.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p class="rsvp">RSVP at <a href="https://github.com/SabhyaAggarwal">github.com/SabhyaAggarwal</a></p>
+    <p class="sister">Sister venues: <a href="https://sabhya.me">sabhya.me</a> · <a href="https://sabhya.ai">sabhya.ai</a> · <a href="https://sabhya.cfd">sabhya.cfd</a> · <a href="https://sabhya.host">sabhya.host</a></p>
+    <button class="linkish" id="leave">Leave and come back in</button>
+  </footer>
+</main>
+
+<script src="/data.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
