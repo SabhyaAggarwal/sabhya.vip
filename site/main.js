@@ -109,7 +109,7 @@
     });
   }
 
-  $("#guest-form").addEventListener("submit", (e) => { e.preventDefault(); enter($("#guest-name").value); });
+  $("#guest-form").addEventListener("submit", (e) => { e.preventDefault(); window.sa && sa("enter"); enter($("#guest-name").value); });
   $("#leave").addEventListener("click", () => {
     store.del("vip-guest");
     const url = new URL(location.href); url.searchParams.delete("guest"); history.replaceState(null, "", url);
@@ -122,6 +122,7 @@
   });
   $("#share").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
+    window.sa && sa("share");
     try { await navigator.clipboard.writeText(location.href); btn.textContent = "Link copied"; }
     catch { btn.textContent = "Copy failed"; }
     setTimeout(() => (btn.textContent = "Copy my pass link"), 1800);
